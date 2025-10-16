@@ -9,7 +9,6 @@ import {
 } from "@vendure/core";
 import {
     createTestEnvironment,
-    PostgresInitializer,
     registerInitializer,
     SimpleGraphQLClient,
     SqljsInitializer,
@@ -22,6 +21,8 @@ import path from "path";
  * Reproduction of issue https://github.com/vendure-ecommerce/vendure/issues/3725
  * This issue causes Vendure to be slow when a product has relational custom fields, and has multiple languages.
  * The admin UI product listing seems to be slow when the resultset has a product that is in multiple channels and/or has multiple languages
+ * 
+ * This script creates 12 languages, and creates 100 test products, with 12 translations each.
  * 
  * Steps to reproduce the slow list query:
  *
