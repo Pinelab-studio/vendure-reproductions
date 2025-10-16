@@ -23,6 +23,8 @@ import path from "path";
  * The admin UI product listing seems to be slow when the resultset has a product that is in multiple channels and/or has multiple languages
  * 
  * This script creates 12 languages, and creates 100 test products, with 12 translations each.
+ * It then fetches products with the "Product" query with filters, and calculates the average execution time.
+ * Once with the relational custom field enabled, and once without.
  * 
  * Steps to reproduce the slow list query:
  *
@@ -61,7 +63,7 @@ const languages = ["en", "nl", "de", "vi", "es", "fr", "it", "ja", "ko", "pt", "
             eager: false,
             list: true,
             public: true,
-          },
+          },  
         ] : [],
     },
     plugins: [
@@ -130,7 +132,7 @@ export function listProduct() {
       ) {
         items {
           id
-          name
+          nameand  
           variants {
             id
             name
